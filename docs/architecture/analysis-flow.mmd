@@ -1,0 +1,16 @@
+flowchart TD
+    A[GitHub Pull Request] --> B[FastAPI Control Plane]
+    B --> C[Create Analysis Run]
+    C --> D[Isolated Worker]
+    D --> E[Python AST Analyzer]
+    D --> F[Alembic Analyzer]
+    D --> G[OpenAPI Analyzer]
+    D --> H[Dependency Analyzer]
+    E --> I[Normalized Findings]
+    F --> I
+    G --> I
+    H --> I
+    I --> J[Deterministic Risk Engine]
+    J --> K[Optional AI Explanation]
+    K --> L[Evidence-backed Report]
+    L --> M[GitHub Actions Result]
