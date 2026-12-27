@@ -2,35 +2,62 @@
 
 **Cross-Layer Release & Database Migration Safety Platform**
 
-ShiftGuard analyzes proposed software changes across source code, database migrations, API contracts, dependencies, configuration and tests. It produces deterministic, evidence-backed risk findings and AI-assisted explanations to help engineering teams make safer release decisions.
+ShiftGuard helps engineering teams identify risks in software changes before they reach production.
 
-## Product status
+A code change can affect more than the files modified in a pull request. It can introduce database migration problems, break API contracts, change dependencies, invalidate configuration assumptions, or impact other parts of an application.
 
-- Stage: 60-day MVP
-- Initial stack: Python 3.12, FastAPI, Pydantic v2, PostgreSQL, SQLAlchemy 2.0, Alembic, React, Docker, GitHub Actions
-- Initial analysis target: Python repositories using FastAPI, PostgreSQL and Alembic
-- Release posture: advisory findings and configurable CI checks; no autonomous production deployment approval
+ShiftGuard analyzes these changes across multiple layers and produces evidence-backed findings that help teams understand potential risks before release.
+
+## The problem
+
+Traditional code reviews and isolated migration checks can miss risks that emerge from interactions between different application layers.
+
+For example:
+- A code change may depend on a database column that does not exist yet.
+- A migration may remove or rename a column still used by application code.
+- An API change may break existing consumers.
+- A dependency or configuration change may affect application behavior.
+- A change in one component may have consequences for other components.
+
+ShiftGuard aims to connect these signals into a unified release-risk analysis.
 
 ## Core capabilities
 
-1. GitHub repository and pull-request intake.
-2. Python source and dependency analysis.
-3. Alembic migration risk analysis.
-4. OpenAPI compatibility analysis.
-5. Cross-layer impact correlation.
-6. Deterministic risk scoring with evidence.
-7. AI-assisted finding explanations.
-8. Analysis history and GitHub Actions reporting.
+The platform is being developed around these capabilities:
 
-## Architectural principles
+- **Repository analysis:** Inspect relevant source code and project structure.
+- **Database migration analysis:** Identify potentially dangerous schema changes and migration patterns.
+- **API contract analysis:** Detect potentially incompatible API changes.
+- **Dependency analysis:** Identify relevant dependency changes and risks.
+- **Configuration analysis:** Examine changes that may affect application behavior.
+- **Cross-layer impact analysis:** Correlate findings across application components.
+- **Evidence-backed risk findings:** Explain what was detected and identify the supporting evidence.
+- **AI-assisted explanations:** Make technical findings easier to understand without allowing AI to determine the underlying risk outcome.
+- **CI integration:** Surface findings during the software development and review workflow.
 
-- Modular monolith for the control plane.
-- Isolated workers for repository analysis.
-- Tenant-aware authorization and data access.
-- Deterministic rules control risk outcomes; LLMs explain findings.
-- Repository content is untrusted input.
-- Every finding should identify evidence and analyzer provenance.
-- Human review remains required for consequential actions.
+## Design principles
+
+- Deterministic analysis rules are responsible for risk findings.
+- Every finding should include traceable evidence and analyzer provenance.
+- AI assists with explanations, not authoritative risk decisions.
+- Repository content is treated as untrusted input.
+- Repository analysis runs within isolated execution boundaries.
+- Consequential release decisions remain under human control.
+- Tenant data and repository access must be isolated.
+
+## Intended workflow
+
+1. Connect a repository or submit a proposed change.
+2. Analyze relevant source code, migrations, API contracts and configuration.
+3. Correlate potential cross-layer impacts.
+4. Review findings, severity and supporting evidence.
+5. Use the results in engineering review and CI workflows.
+
+## Current development scope
+
+ShiftGuard is under active development. Its initial supported analysis scope focuses on Python applications using FastAPI, PostgreSQL and Alembic. Capabilities and supported technologies will expand as the platform evolves.
+
+ShiftGuard initially provides advisory findings and CI checks. It does not autonomously approve or deploy production changes.
 
 ## Documentation
 
@@ -39,9 +66,3 @@ ShiftGuard analyzes proposed software changes across source code, database migra
 - [MVP acceptance criteria](docs/MVP_ACCEPTANCE.md)
 - [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
 - [Architecture decisions](docs/decisions/)
-
-## Local development
-
-The initial development environment targets Python 3.12.10 and Docker. Frontend setup will be added after Node.js is installed and the backend foundation is verified.
-
-No production credentials, repository secrets or customer documents belong in Git.
